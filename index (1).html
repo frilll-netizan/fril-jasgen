@@ -1,0 +1,246 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fril Jasgen — Jasa Gendong Free Fire</title>
+  <style>
+    :root{
+      --bg:#0b0f12;
+      --panel:#0f1417;
+      --muted:#98a0a6;
+      --accent:#06b6d4; /* neon cyan */
+      --accent-2:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:#e6eef3;background:linear-gradient(180deg,var(--bg),#061014);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .card{width:100%;max-width:980px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(2,6,23,0.6);display:grid;grid-template-columns:360px 1fr}
+    .sidebar{background:linear-gradient(180deg,#071018,#0d1419);padding:26px;color:var(--muted)}
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#021017;font-size:20px;box-shadow:0 6px 18px rgba(7,20,25,0.6)}
+    h1{margin:0;font-size:18px;color:#e9f7fb}
+    .tag{font-size:12px;color:var(--muted);margin-top:6px}
+    .info{margin-top:18px;font-size:13px;line-height:1.5;color:var(--muted)}
+    .price-box{margin-top:18px;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .price-big{font-size:20px;font-weight:700;color:var(--accent);}
+    .small{font-size:12px;color:var(--muted)}.main{padding:28px}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:13px;color:#cfeaf0}
+input[type=text],select{background:#061217;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:#e6f6f9;font-size:14px}
+.row{display:flex;gap:12px}
+.row .col{flex:1}
+.modes{display:flex;gap:8px}
+.mode{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);text-align:center;cursor:pointer}
+.mode.active{background:linear-gradient(90deg,rgba(6,182,212,0.08),rgba(124,58,237,0.06));border-color:rgba(6,182,212,0.25);box-shadow:0 6px 18px rgba(6,182,212,0.06);}
+.calc{display:flex;align-items:center;gap:12px;margin-top:8px}
+.calc .estimate{flex:1}
+.btn{display:inline-block;padding:12px 16px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021017;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.footer{margin-top:14px;font-size:12px;color:var(--muted)}
+
+/* responsive */
+@media (max-width:880px){
+  .card{grid-template-columns:1fr;}
+  .sidebar{order:2}
+  .main{order:1}
+}
+
+.logo-img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+
+/* small helpers */
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.badge{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.02);}
+
+  </style>
+</head>
+<body>
+  <div class="card" role="application">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"><img src="bg.jpg" class="logo-img" alt="logo"></div>
+        <div>
+          <h1>Fril Jasgen</h1>
+          <div class="tag">Jasa Gendong Free Fire </div>
+        </div>
+      </div><div class="info">
+    <strong>Cara Order:</strong>
+    <ol style="padding-left:18px;margin:8px 0 0 0;color:var(--muted)">
+      <li>Masukkan UID / Nickname</li>
+      <li>Pilih Rank Awal & Rank Tujuan</li>
+      <li>Pilih Mode (Solo/Duo/Squad)</li>
+      <li>Tekan "Order via WhatsApp" untuk mengirim pesan ke admin</li>
+    </ol>
+  </div>
+
+  <div class="price-box">
+    <div class="small">Estimasi Harga dasar</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+      <div>
+        <div class="price-big" id="priceDisplay">Rp 0</div>
+        <div class="small">Harga otomatis berdasarkan jarak rank & mode</div>
+      </div>
+      <div style="text-align:right">
+        <div class="badge">Cepat • Aman</div>
+        <div class="small" style="margin-top:8px">Durasi: <strong id="eta">-</strong></div>
+      </div>
+    </div>
+
+    <div class="price-row">
+      <div class="small">Per-step (basic)</div>
+      <div class="small">Rp 5.000</div>
+    </div>
+    <div class="price-row">
+      <div class="small">Mode multiplayer</div>
+      <div class="small">Solo 1 • Duo 2 • Squad 4
+    </div>
+  </div>
+
+  <div class="footer">𝙒𝙚𝙗 𝘽𝙮 𝙁𝙧𝙞𝙡 𝙂𝙖𝙣𝙩𝙚𝙣𝙜.</div>
+</aside>
+
+<main class="main">
+  <form id="orderForm" autocomplete="off">
+    <label for="uid">UID / Nickname</label>
+    <input id="uid" type="text" placeholder="Masukkan UID atau Nickname (contoh: 123456789 / FrilPro)" required />
+
+    <div class="row">
+      <div class="col">
+        <label for="rankFrom">Rank Awal</label>
+        <select id="rankFrom">
+          <option value="0">Bronze I</option>
+          <option value="1">Silver I</option>
+          <option value="2">Gold I</option>
+          <option value="3">Platinum I</option>
+          <option value="4">Diamond I</option>
+          <option value="5">Heroic</option>
+          <option value="6">Grandmaster</option>
+        </select>
+      </div>
+
+      <div class="col">
+        <label for="rankTo">Rank Tujuan</label>
+        <select id="rankTo">
+          <option value="0">Bronze I</option>
+          <option value="1">Silver I</option>
+          <option value="2">Gold I</option>
+          <option value="3">Platinum I</option>
+          <option value="4">Diamond I</option>
+          <option value="5">Heroic</option>
+          <option value="6">Grandmaster</option>
+        </select>
+      </div>
+    </div>
+
+    <label>Mode</label>
+    <div class="modes" role="tablist">
+      <div class="mode active" data-mode="solo">Solo</div>
+      <div class="mode" data-mode="duo">Duo</div>
+      <div class="mode" data-mode="squad">Squad</div>
+    </div>
+
+    <label>Metode Pembayaran</label>
+    <select id="pay">
+      <option value="OVO">OVO</option>
+      <option value="GOPAY">GOPAY</option>
+      <option value="DANA">DANA</option>
+      <option value="BANK BCA">BANK BCA</option>
+    </select>
+
+    <div class="calc">
+      <div class="estimate">
+        <div style="font-size:13px;color:var(--muted)">Total Harga</div>
+        <div style="font-size:18px;font-weight:700;color:#dffaff" id="totalPrice">Rp 0</div>
+        <div class="note">Perubahan otomatis saat rank / mode diganti.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button type="button" class="btn" id="orderBtn">Order via WhatsApp</button>
+        <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="note">Catatan: Harga & ETA hanya estimasi. Konfirmasi final akan dikirim oleh admin via WhatsApp.</div>
+
+  </form>
+</main>
+
+  </div>  <script>
+    // pricing logic
+    const perStep = 5000; // Rp per rank step
+    const modeMultipliers = { solo: 1.0, duo: 1.2, squad: 1.5 };
+    const modeEls = document.querySelectorAll('.mode');
+    let selectedMode = 'solo';
+
+    modeEls.forEach(el => {
+      el.addEventListener('click', ()=>{
+        modeEls.forEach(x=>x.classList.remove('active'));
+        el.classList.add('active');
+        selectedMode = el.dataset.mode;
+        recalc();
+      });
+    });
+
+    const rankFrom = document.getElementById('rankFrom');
+    const rankTo = document.getElementById('rankTo');
+    const totalPrice = document.getElementById('totalPrice');
+    const priceDisplay = document.getElementById('priceDisplay');
+    const etaEl = document.getElementById('eta');
+
+    function calcPrice(){
+      const a = Number(rankFrom.value);
+      const b = Number(rankTo.value);
+      if(b<=a) return {price:0,steps:0};
+      const steps = b - a; // simple steps
+      const base = steps * perStep;
+      const price = Math.ceil(base * modeMultipliers[selectedMode] / 1000) * 1000; // round to 1k
+      // ETA: estimate 1 step = 12-30 menit (example), but use more realistic: 1 step = 15 minutes
+      const minutesPerStep = 15;
+      const etaMinutes = steps * minutesPerStep;
+      return {price,steps,etaMinutes};
+    }
+
+    function formatRp(n){
+      return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function recalc(){
+      const res = calcPrice();
+      totalPrice.textContent = res.price>0?formatRp(res.price):'Rp 0';
+      priceDisplay.textContent = res.price>0?formatRp(res.price):'Rp 0';
+      etaEl.textContent = res.etaMinutes?res.etaMinutes + ' menit':'-';
+      return res;
+    }
+
+    rankFrom.addEventListener('change', recalc);
+    rankTo.addEventListener('change', recalc);
+
+    // initial
+    recalc();
+
+    // Order button
+    document.getElementById('orderBtn').addEventListener('click', ()=>{
+      const uid = document.getElementById('uid').value.trim();
+      if(!uid){alert('Isi UID / Nickname dulu.');return}
+      const res = calcPrice();
+      if(res.steps<=0){alert('Pilih rank tujuan yang lebih tinggi dari rank awal.');return}
+      const rankLabels = Array.from(rankFrom.options).map(o=>o.text);
+      const payload = `Halo Admin%0A%0A*Saya mau order Fril Jasgen*%0A- UID/Nick: ${encodeURIComponent(uid)}%0A- Rank: ${encodeURIComponent(rankLabels[Number(rankFrom.value)])} → ${encodeURIComponent(rankLabels[Number(rankTo.value)])}%0A- Mode: ${selectedMode}%0A- Est. Harga: ${res.price}%0A- Est. Waktu: ${res.etaMinutes} menit%0A%0APlease konfirmasi cara pembayaran dan jadwal.`;
+      // phone number: replace with your admin number in international format (no +, no 0) e.g. 628123456789
+      const adminNumber = '6283824748191';
+      const url = `https://wa.me/${adminNumber}?text=${payload}`;
+      window.open(url, '_blank');
+    });
+
+    // reset
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      document.getElementById('uid').value='';
+      rankFrom.selectedIndex=0;rankTo.selectedIndex=0;selectedMode='solo';
+      modeEls.forEach(x=>x.classList.remove('active'));
+      document.querySelector('.mode[data-mode="solo"]').classList.add('active');
+      recalc();
+    });
+
+  </script></body>
+</html>
